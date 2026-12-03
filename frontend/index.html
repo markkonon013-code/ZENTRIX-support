@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d14">
+  <meta name="description" content="ZENTRIX SUPPORT — центр технической поддержки">
+  <title>ZENTRIX SUPPORT</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">Z</span><span>ZENTRIX <b>SUPPORT</b></span></a>
+    <div class="topbar-right"><span class="status-dot"></span><span>Система поддержки</span><button id="logoutButton" class="ghost-button hidden">Выйти</button></div>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <div class="eyebrow"><span></span> SUPPORT CENTER</div>
+      <h1>Поддержка,<br><span>которая работает.</span></h1>
+      <p class="intro-copy">Создавайте обращения и следите за их обработкой в одном пространстве.</p>
+    </section>
+    <section class="workspace">
+      <div class="panel auth-panel" id="authPanel">
+        <div class="panel-heading"><div><p class="eyebrow">ВАШ АККАУНТ</p><h2 id="authTitle">Вход в систему</h2></div><div class="heading-icon">↗</div></div>
+        <form id="authForm" class="form">
+          <label id="nameField" class="hidden">Имя<input id="displayName" autocomplete="name" minlength="2" maxlength="80"></label>
+          <label>Email<input id="email" type="email" autocomplete="email" required></label>
+          <label>Пароль<input id="password" type="password" autocomplete="current-password" minlength="10" required></label>
+          <button class="primary-button" id="authSubmit" type="submit">Войти <span>→</span></button>
+        </form>
+        <p class="switch-copy"><span id="switchText">Нет аккаунта?</span> <button id="switchAuth" class="text-button" type="button">Зарегистрироваться</button></p>
+      </div>
+      <div class="panel tickets-panel hidden" id="ticketsPanel">
+        <div class="panel-heading"><div><p class="eyebrow">ЛИЧНЫЙ КАБИНЕТ</p><h2 id="welcomeTitle">Мои обращения</h2></div><span class="count-pill" id="ticketCount">0</span></div>
+        <form id="ticketForm" class="form ticket-form">
+          <label>Тема обращения<input id="ticketSubject" maxlength="160" minlength="4" placeholder="Кратко опишите проблему" required></label>
+          <label>Сообщение<textarea id="ticketMessage" minlength="10" maxlength="10000" rows="4" placeholder="Расскажите подробнее..." required></textarea></label>
+          <label>Приоритет<select id="ticketPriority"><option value="normal">Обычный</option><option value="low">Низкий</option><option value="high">Высокий</option></select></label>
+          <button class="primary-button" type="submit">Создать обращение <span>→</span></button>
+        </form>
+        <div class="tickets-heading"><h3>История обращений</h3><button id="refreshButton" class="ghost-button" type="button">Обновить ↻</button></div>
+        <div id="ticketList" class="ticket-list"><p class="empty-state">Загрузка обращений...</p></div>
+      </div>
+    </section>
+    <p class="footer-note">ZENTRIX SYSTEMS <span>•</span> SUPPORT PORTAL <span>•</span> v0.1.0</p>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>
