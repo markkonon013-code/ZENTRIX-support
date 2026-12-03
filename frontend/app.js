@@ -15,7 +15,7 @@ function notify(message) {
 async function request(path, options = {}) {
   const headers = { ...(options.headers || {}) };
   if (token) headers.Authorization = `Bearer ${token}`;
-  if (options.body && !(options.body instanceof FormData)) headers["Content-Type"] = "application/json";
+  if (options.body && !(options.body instanceof FormData) && !(options.body instanceof URLSearchParams) && !headers["Content-Type"]) headers["Content-Type"] = "application/json";
   const response = await fetch(`${API}${path}`, { ...options, headers });
   const data = response.status === 204 ? null : await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(data?.detail || "Не удалось выполнить запрос");
