@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d14"><title>ZENTRIX — Staff Workspace</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="staff-page">
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar"><a class="brand" href="/"><span class="brand-mark">Z</span><span>ZENTRIX <b>SUPPORT</b></span></a>
+    <div class="topbar-right"><a class="ghost-button" href="/">Клиентский портал</a><button id="staffLogout" class="ghost-button">Выйти</button></div>
+  </header>
+  <main class="staff-shell">
+    <div class="staff-title"><div><p class="eyebrow">STAFF CONSOLE</p><h1>Рабочее пространство</h1><p class="intro-copy">Очередь обращений и контроль поддержки.</p></div><button id="staffRefresh" class="ghost-button">Обновить ↻</button></div>
+    <section class="stats-grid">
+      <article class="stat-card"><span>Всего обращений</span><strong id="statTotal">—</strong></article>
+      <article class="stat-card"><span>Открытые</span><strong id="statOpen">—</strong></article>
+      <article class="stat-card"><span>В работе</span><strong id="statProgress">—</strong></article>
+      <article class="stat-card"><span>Пользователи</span><strong id="statUsers">—</strong></article>
+    </section>
+    <section class="staff-layout">
+      <div class="panel"><div class="panel-heading"><div><p class="eyebrow">INBOX</p><h2>Очередь обращений</h2></div><span class="count-pill" id="queueCount">0</span></div>
+        <div class="filter-row"><input id="ticketSearch" placeholder="Поиск по теме или ID"><select id="statusFilter"><option value="all">Все статусы</option><option value="open">Открытые</option><option value="in_progress">В работе</option><option value="resolved">Решённые</option><option value="closed">Закрытые</option></select></div>
+        <div id="staffTicketList" class="ticket-list"><p class="empty-state">Загрузка...</p></div>
+      </div>
+      <div class="panel detail-panel"><div class="panel-heading"><div><p class="eyebrow">TICKET DETAILS</p><h2 id="detailTitle">Выберите обращение</h2></div></div>
+        <div id="ticketDetails" class="empty-state">Выберите тикет слева, чтобы просмотреть переписку.</div>
+        <div id="replyArea" class="hidden"><label class="staff-label">Ответ пользователю<textarea id="replyText" rows="4" maxlength="10000" placeholder="Введите сообщение..."></textarea></label><button id="sendReply" class="primary-button">Отправить ответ <span>→</span></button>
+          <label class="staff-label status-control">Статус обращения<select id="ticketStatus"><option value="open">Открыт</option><option value="in_progress">В работе</option><option value="resolved">Решён</option><option value="closed">Закрыт</option></select></label><button id="saveStatus" class="ghost-button">Сохранить статус</button>
+        </div>
+      </div>
+    </section>
+    <section id="adminUsersPanel" class="panel hidden admin-users"><div class="panel-heading"><div><p class="eyebrow">ADMINISTRATION</p><h2>Управление ролями</h2></div></div><div id="userList" class="user-list"></div></section>
+    <section id="auditPanel" class="panel hidden admin-users"><div class="panel-heading"><div><p class="eyebrow">SECURITY</p><h2>Журнал действий</h2></div></div><div id="auditList" class="audit-list"></div></section>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div><script src="./staff.js" defer></script>
+</body></html>
